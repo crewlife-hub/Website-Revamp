@@ -47,7 +47,8 @@ export const IMAGES = {
 
 export const COMPANY_INFO = {
   name: "Crew Life at Sea",
-  tagline: "Your Gateway to Life at Sea",
+  tagline: "Sea's The Day",
+  slogan: "Your Adventure Out at Sea Awaits You",
   phone: "+27 21 300 3992",
   email: "info@crewlifeatsea.com",
   address: "1 Waterford Place, Century City",
@@ -60,4 +61,14 @@ export const COMPANY_INFO = {
   crewPlaced: 2900,
   countriesRepresented: 125,
   hiringDepartments: 30,
+  mission: "We connect global talent with cruise ship opportunities in line with international recruitment standards.",
+  aboutText: "At Crew Life at Sea, we are passionate about connecting skilled professionals with life-changing opportunities aboard cruise ships. Founded by industry veterans with decades of onboard experience, our mission is to bridge the gap between exceptional talent and the unique demands of the maritime industry. Our team is a dynamic blend of cruise industry experts, recruitment specialists, and tech-savvy professionals who understand the challenges and rewards of working at sea.",
 };
+
+export const PROCESS_STEPS = [
+  { step: 1, title: "Apply Online", description: "Submit your application through our secure portal with your CV and documents." },
+  { step: 2, title: "Interview With Our Recruitment Team", description: "Meet with our experienced recruiters who understand the cruise industry." },
+  { step: 3, title: "Documents, Visa & Medical Processing", description: "We guide you through obtaining STCW, visas, medicals, and police clearance." },
+  { step: 4, title: "Client Interview & Approval", description: "Get interviewed by cruise line representatives and receive your job offer." },
+  { step: 5, title: "Travel & Embarkation", description: "We arrange your travel and prepare you for your first day at sea." },
+];

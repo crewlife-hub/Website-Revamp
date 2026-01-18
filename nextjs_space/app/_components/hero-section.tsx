@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight, Play } from "lucide-react";
-import { IMAGES } from "@/lib/constants";
+import { IMAGES, COMPANY_INFO } from "@/lib/constants";
 
 export function HeroSection() {
   return (
@@ -32,19 +32,29 @@ export function HeroSection() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-teal-300 text-sm font-medium mb-6">
               <span className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" />
-              Official Hiring Partner
+              Official Hiring Partner • Cape Town, South Africa
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-4"
+          >
+            <span className="text-2xl md:text-3xl font-bold text-teal-400 uppercase tracking-wider">
+              Cruise Ship Jobs
             </span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="text-5xl md:text-7xl font-bold text-white leading-tight mb-4"
           >
-            Your Gateway to{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-300">
-              Life at Sea
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+              {COMPANY_INFO.tagline}
             </span>
           </motion.h1>
 
@@ -52,7 +62,16 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-white/80 mb-10 leading-relaxed"
+            className="text-xl md:text-2xl text-white/90 mb-4 italic"
+          >
+            {COMPANY_INFO.slogan}
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="text-lg text-white/70 mb-10 leading-relaxed max-w-2xl"
           >
             Launch your dream career with the world&apos;s leading cruise lines.
             100% free recruitment services, full support from application to

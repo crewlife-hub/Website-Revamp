@@ -300,48 +300,49 @@ async function main() {
   ];
 
   for (const job of jobs) {
+    const jobId = `${job.department}-${job.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "")}`;
     await prisma.job.upsert({
       where: {
-        id: `${job.department}-${job.title.toLowerCase().replace(/\s+/g, "-").slice(0, 20)}`,
+        id: jobId,
       },
       update: job,
       create: {
-        id: `${job.department}-${job.title.toLowerCase().replace(/\s+/g, "-").slice(0, 20)}`,
+        id: jobId,
         ...job,
       },
     });
   }
   console.log(`${jobs.length} jobs created`);
 
-  // Create testimonials
+  // Create testimonials - Real crew members from Crew Life at Sea
   const testimonials = [
     {
       name: "Judith Sanyama",
-      position: "Restaurant Staff",
+      position: "Animation Staff",
       cruiseLine: "Costa Cruises",
       shipName: "Costa Diadema",
       content:
-        "Crew Life at Sea made my dream of working on cruise ships a reality. From the application to boarding, they guided me every step of the way. The team helped with my visa, STCW training, and answered all my questions. I'm now enjoying an amazing career traveling the Mediterranean!",
+        "Crew Life at Sea made my dream of working on cruise ships a reality. From the application to boarding, they guided me every step of the way. The team helped with my visa, STCW training, and answered all my questions. I'm now enjoying an amazing career traveling the Mediterranean! No fees required - they truly care about getting you seabound.",
       rating: 5,
       featured: true,
     },
     {
-      name: "Mirza Mapendhla",
-      position: "Guest Relations Staff",
+      name: "Mbasa Makengana",
+      position: "Chef De Partie",
       cruiseLine: "Royal Caribbean",
       shipName: "Allure of the Seas",
       content:
-        "I was skeptical at first because I'd heard of recruitment scams, but Crew Life at Sea was completely legitimate and professional. They never asked for any fees and supported me throughout the entire process. Now I'm living my best life aboard one of the world's largest cruise ships!",
+        "I was skeptical at first because I'd heard of recruitment scams, but Crew Life at Sea was completely legitimate and professional. They never asked for any fees and supported me throughout the entire process. Now I'm living my best life aboard one of the world's largest cruise ships working in the culinary department!",
       rating: 5,
       featured: true,
     },
     {
-      name: "Thabo Molefe",
-      position: "Sous Chef",
-      cruiseLine: "Celebrity Cruises",
-      shipName: "Celebrity Edge",
+      name: "Demi",
+      position: "Chef De Partie",
+      cruiseLine: "TUI Cruises",
+      shipName: "Mein Schiff Relax",
       content:
-        "As a chef from Cape Town, I never thought I'd be cooking for guests from around the world on a luxury cruise ship. The Crew Life at Sea team understood my career goals and matched me with the perfect opportunity. Their support with documentation was invaluable.",
+        "Working with Crew Life at Sea was the best decision I made for my career. The Cape Town team understood exactly what I was looking for and matched me with the perfect position. From documentation to my first day onboard, their support was exceptional. I'm now exploring Northern Europe while doing what I love!",
       rating: 5,
       featured: true,
     },

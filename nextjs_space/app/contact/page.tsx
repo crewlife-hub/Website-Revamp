@@ -48,10 +48,10 @@ const contactInfo = [
 ];
 
 const socials = [
-  { icon: Facebook, href: "https://facebook.com/crewlifeatsea", label: "Facebook" },
-  { icon: Instagram, href: "https://instagram.com/crewlifeatsea", label: "Instagram" },
-  { icon: Linkedin, href: "https://linkedin.com/company/crew-life-sea", label: "LinkedIn" },
-  { icon: Youtube, href: "https://youtube.com/crewlifeatsea", label: "YouTube" },
+  { icon: Facebook, href: "https://www.facebook.com/crewlifeatsea", label: "Facebook" },
+  { icon: Instagram, href: "https://www.instagram.com/crewlifeatsea", label: "Instagram" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/crew-life-at-sea", label: "LinkedIn" },
+  { icon: Youtube, href: "https://www.youtube.com/@crewlifeatsea", label: "YouTube" },
 ];
 
 export default function ContactPage() {
