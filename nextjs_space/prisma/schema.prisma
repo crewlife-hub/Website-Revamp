@@ -1,0 +1,147 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/crewlife_website_revamp/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  firstName     String
+  lastName      String
+  phone         String?
+  role          UserRole  @default(CREW)
+  controlNumber String?   @unique
+  isApproved    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  applications  Application[]
+}
+
+enum UserRole {
+  ADMIN
+  RECRUITER
+  CREW
+}
+
+model Job {
+  id              String    @id @default(cuid())
+  title           String
+  department      Department
+  cruiseLine      String
+  location        String?
+  contractLength  String?
+  description     String    @db.Text
+  responsibilities String[] 
+  requirements    String[]
+  benefits        String[]
+  salaryRange     String?
+  experienceLevel ExperienceLevel
+  languageRequired String[]
+  isActive        Boolean   @default(true)
+  featured        Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  applications    Application[]
+}
+
+enum Department {
+  HOSPITALITY
+  CULINARY
+  ENTERTAINMENT
+  TECHNICAL
+  HOUSEKEEPING
+  RETAIL
+  SPA_WELLNESS
+  KIDS_CLUB
+  CASINO
+  MEDICAL
+}
+
+enum ExperienceLevel {
+  ENTRY
+  MID
+  SENIOR
+}
+
+model Application {
+  id              String    @id @default(cuid())
+  userId          String?
+  user            User?     @relation(fields: [userId], references: [id])
+  jobId           String?
+  job             Job?      @relation(fields: [jobId], references: [id])
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  nationality     String
+  dateOfBirth     DateTime?
+  address         String?
+  city            String?
+  country         String
+  passportNumber  String?
+  passportExpiry  DateTime?
+  preferredDepartments Department[]
+  preferredCruiseLines String[]
+  yearsExperience Int?
+  previousCruiseExp Boolean @default(false)
+  highestEducation String?
+  certifications  String[]
+  languages       String[]
+  availableFrom   DateTime?
+  cvUrl           String?
+  photoUrl        String?
+  coverLetter     String?   @db.Text
+  status          ApplicationStatus @default(PENDING)
+  notes           String?   @db.Text
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+enum ApplicationStatus {
+  PENDING
+  UNDER_REVIEW
+  INTERVIEW_SCHEDULED
+  DOCUMENTS_REQUIRED
+  APPROVED
+  REJECTED
+  HIRED
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String   @db.Text
+  status    ContactStatus @default(NEW)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum ContactStatus {
+  NEW
+  READ
+  REPLIED
+  CLOSED
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  position  String
+  cruiseLine String?
+  shipName  String?
+  content   String   @db.Text
+  rating    Int      @default(5)
+  imageUrl  String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
